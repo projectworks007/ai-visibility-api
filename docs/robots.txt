@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://projectworks007.github.io/ai-visibility-api/sitemap.xml
