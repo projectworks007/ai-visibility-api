@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI share of voice API: brand vs competitors in ChatGPT, Perplexity, Claude and Gemini</title>
+<meta name="description" content="AI share of voice API: compare your brand with up to 5 competitors on the same question, with a ranked leaderboard, share of cited sources and mention rank, as JSON.">
+<link rel="canonical" href="https://projectworks007.github.io/ai-visibility-api/ai-share-of-voice-api.html">
+<style>body{font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:860px;margin:0 auto;padding:24px 18px;color:#1d2330}a{color:#0b5bd3}h1{font-size:1.9em;line-height:1.2;margin:.2em 0 .4em}h2{margin-top:1.8em}pre{background:#f3f5f8;border:1px solid #dde2ea;border-radius:6px;padding:12px;overflow-x:auto;font-size:.88em}code{font-family:ui-monospace,Consolas,monospace}table{border-collapse:collapse;width:100%;margin:.6em 0}th,td{border:1px solid #dde2ea;padding:6px 9px;text-align:left;vertical-align:top}th{background:#f3f5f8}.cta{display:inline-block;background:#0b5bd3;color:#fff;padding:10px 16px;border-radius:6px;text-decoration:none;font-weight:600;margin:6px 0}.lead{font-size:1.1em}nav{font-size:.92em;margin-bottom:12px}footer{margin-top:3em;font-size:.85em;color:#5a6475;border-top:1px solid #dde2ea;padding-top:12px}dt{font-weight:600;margin-top:.8em}dd{margin-left:0}</style>
+</head>
+<body>
+<nav><a href="./">AI Visibility API</a> · <a href="./#pages">All guides</a></nav>
+<h1>AI share of voice API</h1>
+<p class="lead">Add up to 5 competitor domains to a request and every one gets the same checks as your brand: cited or not, named in the answer, share of the cited sources, and a place on one ranked leaderboard.</p>
+<p><a class="cta" href="https://rapidapi.com/highbrowfame/api/ai-visibility-api-chatgpt-perplexity-claude-gemini">Try it free: 10 calls a month on the Basic plan</a></p>
+<h2>What you send, what you get</h2>
+<p>You send <code>brand</code> (your website domain) and <code>query</code> (the question as people ask an AI assistant, 3 to 300 characters); optionally <code>competitors</code>, <code>engines</code>, <code>language</code>, <code>country</code> and <code>answer</code>. You get JSON with the visibility score, a leaderboard and one result per engine that answered.</p>
+<ul><li>competitors takes up to 5 domains separated by commas.</li><li>leaderboard ranks you and the competitors by the same 0 to 100 score, with mentionRatePct.</li><li>shareOfSources gives, per engine, the hits and sharePct of all cited sources for each tracked domain.</li><li>brandMentionRank 1 means your brand is named before all competitors.</li></ul>
+<h2>A real answer</h2>
+<p>A real answer from 16 November 2026 (hubspot.com against zoho.com, salesforce.com and pipedrive.com on &quot;best CRM for small business&quot;): the leaderboard, and the shareOfSources of the Perplexity result.</p>
+<pre><code>{
+  &quot;leaderboard&quot;: [
+    {
+      &quot;rank&quot;: 1,
+      &quot;domain&quot;: &quot;hubspot.com&quot;,
+      &quot;isBrand&quot;: true,
+      &quot;score&quot;: 74,
+      &quot;mentionRatePct&quot;: 100
+    },
+    {
+      &quot;rank&quot;: 2,
+      &quot;domain&quot;: &quot;zoho.com&quot;,
+      &quot;isBrand&quot;: false,
+      &quot;score&quot;: 69,
+      &quot;mentionRatePct&quot;: 100
+    },
+    {
+      &quot;rank&quot;: 3,
+      &quot;domain&quot;: &quot;salesforce.com&quot;,
+      &quot;isBrand&quot;: false,
+      &quot;score&quot;: 67,
+      &quot;mentionRatePct&quot;: 100
+    },
+    {
+      &quot;rank&quot;: 4,
+      &quot;domain&quot;: &quot;pipedrive.com&quot;,
+      &quot;isBrand&quot;: false,
+      &quot;score&quot;: 67,
+      &quot;mentionRatePct&quot;: 100
+    }
+  ],
+  &quot;results&quot;: [
+    {
+      &quot;engine&quot;: &quot;perplexity&quot;,
+      &quot;shareOfSources&quot;: [
+        {
+          &quot;domain&quot;: &quot;hubspot.com&quot;,
+          &quot;hits&quot;: 1,
+          &quot;sharePct&quot;: 6.7
+        },
+        {
+          &quot;domain&quot;: &quot;salesforce.com&quot;,
+          &quot;hits&quot;: 2,
+          &quot;sharePct&quot;: 13.3
+        },
+        {
+          &quot;domain&quot;: &quot;pipedrive.com&quot;,
+          &quot;hits&quot;: 0,
+          &quot;sharePct&quot;: 0
+        },
+        {
+          &quot;domain&quot;: &quot;zoho.com&quot;,
+          &quot;hits&quot;: 0,
+          &quot;sharePct&quot;: 0
+        }
+      ]
+    }
+  ]
+}</code></pre>
+<h2>Fields</h2>
+<table><tr><th>Field</th><th>Meaning</th></tr><tr><td><code>leaderboard</code></td><td>Your brand and the competitors ranked by the same score: rank, domain, isBrand, score, mentionRatePct</td></tr><tr><td><code>shareOfSources</code></td><td>For each tracked domain: domain, hits and sharePct of all cited sources</td></tr><tr><td><code>competitors</code></td><td>For each competitor: domain, cited, inSources, namedInAnswer</td></tr><tr><td><code>brandMentionRank</code></td><td>Where your brand comes among the tracked domains (yours and the competitors) by first appearance in the answer: 1 means before all competitors; null when absent</td></tr></table>
+<p>A field with no value comes back as <code>null</code> or is left out, so read fields with a default.</p>
+<h2>Quick start</h2>
+<p>Subscribe to the free Basic plan on the listing's Pricing tab, copy your <code>x-rapidapi-key</code> from the code snippet, then:</p>
+<pre><code>curl --get "https://ai-visibility-api-chatgpt-perplexity-claude-gemini.p.rapidapi.com/ai-visibility/check" \
+  --data-urlencode "brand=hubspot.com" \
+  --data-urlencode "query=best CRM for small business" \
+  --data-urlencode "competitors=salesforce.com,pipedrive.com" \
+  --data-urlencode "engines=chatgpt,perplexity" \
+  -H "x-rapidapi-key: YOUR_KEY" \
+  -H "x-rapidapi-host: ai-visibility-api-chatgpt-perplexity-claude-gemini.p.rapidapi.com"</code></pre>
+<pre><code>import requests
+
+r = requests.get(
+    "https://ai-visibility-api-chatgpt-perplexity-claude-gemini.p.rapidapi.com/ai-visibility/check",
+    params={"brand": "hubspot.com", "query": "best CRM for small business", "competitors": "salesforce.com,pipedrive.com", "engines": "chatgpt,perplexity"},
+    headers={"x-rapidapi-key": "YOUR_KEY", "x-rapidapi-host": "ai-visibility-api-chatgpt-perplexity-claude-gemini.p.rapidapi.com"},
+    timeout=180,
+)
+data = r.json()
+print(data["visibilityScore"], data["scoreByEngine"])
+for res in data["results"]:
+    print(res["engine"], res["brandCited"], res["brandMentionRank"])</code></pre>
+<h2>Questions</h2>
+<dl><dt>How many competitors can I add?</dt><dd>Up to 5 domains in competitors, separated by commas. Each gets the same checks and a place on the leaderboard.</dd><dt>Do competitors cost extra calls?</dt><dd>No. One request is one call, whether you ask one engine or five.</dd><dt>Why does the ranking change between runs?</dt><dd>AI answers change from day to day, so repeat a question to see the trend.</dd></dl>
+<h2>Plans</h2>
+<table><tr><th>Plan</th><th>Price per month</th><th>Calls per month</th><th>Extra calls</th></tr><tr><td>Basic</td><td>free</td><td>10</td><td>not possible (hard limit)</td></tr><tr><td>Pro</td><td>US$9.99</td><td>75</td><td>US$0.15 each</td></tr><tr><td>Ultra</td><td>US$29.99</td><td>250</td><td>US$0.12 each</td></tr></table><p>One call is one question on up to five engines. Plans as listed on 8 December 2026.</p>
+<p><a class="cta" href="https://rapidapi.com/highbrowfame/api/ai-visibility-api-chatgpt-perplexity-claude-gemini">Get your free key</a></p>
+<h2>More guides</h2>
+<ul><li><a href="chatgpt-brand-mention-api.html">ChatGPT brand mention API</a></li><li><a href="perplexity-citation-tracker-api.html">Perplexity citation tracker API</a></li><li><a href="google-ai-overviews-tracker-api.html">Google AI Overviews tracker API</a></li><li><a href="claude-gemini-brand-visibility-api.html">Claude and Gemini brand visibility API</a></li></ul>
+<h2>Prefer pay per result?</h2>
+<p>Prefer pay per result? <a href="https://apify.com/highbrow_fame/ai-search-visibility-tracker">Run it on Apify</a>: the same checks as a ready-made tool on the Apify Store, pay per result.</p>
+<footer>Independent API, not affiliated with or endorsed by ChatGPT, Perplexity, Claude, Gemini, Google or any other AI company, or by any brand named on this site. The Pricing tab of the listing always shows the current plans.</footer>
+</body>
+</html>
