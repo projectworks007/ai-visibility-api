@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ChatGPT brand mention API: is your brand cited in ChatGPT answers? (JSON)</title>
+<meta name="description" content="ChatGPT brand mention API: ask ChatGPT a buyer question and get whether your domain is cited or named, your rank against competitors and the cited sources as JSON. Free Basic plan.">
+<link rel="canonical" href="https://projectworks007.github.io/ai-visibility-api/chatgpt-brand-mention-api.html">
+<style>body{font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:860px;margin:0 auto;padding:24px 18px;color:#1d2330}a{color:#0b5bd3}h1{font-size:1.9em;line-height:1.2;margin:.2em 0 .4em}h2{margin-top:1.8em}pre{background:#f3f5f8;border:1px solid #dde2ea;border-radius:6px;padding:12px;overflow-x:auto;font-size:.88em}code{font-family:ui-monospace,Consolas,monospace}table{border-collapse:collapse;width:100%;margin:.6em 0}th,td{border:1px solid #dde2ea;padding:6px 9px;text-align:left;vertical-align:top}th{background:#f3f5f8}.cta{display:inline-block;background:#0b5bd3;color:#fff;padding:10px 16px;border-radius:6px;text-decoration:none;font-weight:600;margin:6px 0}.lead{font-size:1.1em}nav{font-size:.92em;margin-bottom:12px}footer{margin-top:3em;font-size:.85em;color:#5a6475;border-top:1px solid #dde2ea;padding-top:12px}dt{font-weight:600;margin-top:.8em}dd{margin-left:0}</style>
+</head>
+<body>
+<nav><a href="./">AI Visibility API</a> · <a href="./#pages">All guides</a></nav>
+<h1>ChatGPT brand mention API</h1>
+<p class="lead">Send a brand domain and the question your buyers ask. The API asks ChatGPT with web search and tells you whether your website is among its sources or your brand is named in the answer, where you rank against your competitors, and which sources were cited.</p>
+<p><a class="cta" href="https://rapidapi.com/highbrowfame/api/ai-visibility-api-chatgpt-perplexity-claude-gemini">Try it free: 10 calls a month on the Basic plan</a></p>
+<h2>What you send, what you get</h2>
+<p>You send <code>brand</code> (your website domain) and <code>query</code> (the question as people ask an AI assistant, 3 to 300 characters); optionally <code>competitors</code>, <code>engines</code>, <code>language</code>, <code>country</code> and <code>answer</code>. You get JSON with the visibility score, a leaderboard and one result per engine that answered.</p>
+<ul><li>ChatGPT answers with web search.</li><li>On the free Basic plan ChatGPT has a monthly capacity shared by all free users; it is included on the Pro and Ultra plans.</li><li>Use engines=chatgpt to ask ChatGPT alone, or leave engines out to ask all five engines in the same call.</li></ul>
+<h2>A real answer</h2>
+<p>A real answer from 8 December 2026 for the call in the quick start below (it asked ChatGPT and Perplexity), shortened to the first result (ChatGPT), with the answer text cut after about 300 characters and the sources cut to the first two.</p>
+<pre><code>{
+  &quot;brand&quot;: &quot;hubspot.com&quot;,
+  &quot;query&quot;: &quot;best CRM for small business&quot;,
+  &quot;language&quot;: &quot;en&quot;,
+  &quot;country&quot;: &quot;us&quot;,
+  &quot;engines&quot;: [
+    &quot;chatgpt&quot;,
+    &quot;perplexity&quot;
+  ],
+  &quot;visibilityScore&quot;: 75,
+  &quot;scoreByEngine&quot;: {
+    &quot;chatgpt&quot;: 75,
+    &quot;perplexity&quot;: 75
+  },
+  &quot;leaderboard&quot;: [
+    {
+      &quot;rank&quot;: 1,
+      &quot;domain&quot;: &quot;hubspot.com&quot;,
+      &quot;isBrand&quot;: true,
+      &quot;score&quot;: 75,
+      &quot;mentionRatePct&quot;: 100
+    },
+    {
+      &quot;rank&quot;: 2,
+      &quot;domain&quot;: &quot;salesforce.com&quot;,
+      &quot;isBrand&quot;: false,
+      &quot;score&quot;: 69,
+      &quot;mentionRatePct&quot;: 100
+    }
+  ],
+  &quot;count&quot;: 2,
+  &quot;results&quot;: [
+    {
+      &quot;engine&quot;: &quot;chatgpt&quot;,
+      &quot;brandCited&quot;: true,
+      &quot;brandInSources&quot;: false,
+      &quot;brandNamedInAnswer&quot;: true,
+      &quot;brandMentionRank&quot;: 1,
+      &quot;brandUrls&quot;: [],
+      &quot;competitors&quot;: [
+        {
+          &quot;domain&quot;: &quot;salesforce.com&quot;,
+          &quot;cited&quot;: true,
+          &quot;inSources&quot;: true,
+          &quot;namedInAnswer&quot;: true
+        }
+      ],
+      &quot;shareOfSources&quot;: [
+        {
+          &quot;domain&quot;: &quot;hubspot.com&quot;,
+          &quot;hits&quot;: 0,
+          &quot;sharePct&quot;: 0
+        },
+        {
+          &quot;domain&quot;: &quot;salesforce.com&quot;,
+          &quot;hits&quot;: 1,
+          &quot;sharePct&quot;: 11.1
+        }
+      ],
+      &quot;citationCount&quot;: 9,
+      &quot;citations&quot;: [
+        {
+          &quot;url&quot;: &quot;https://croclub.com/tools/best-crm-enterprise-software/?utm_source=openai&quot;,
+          &quot;domain&quot;: &quot;croclub.com&quot;,
+          &quot;title&quot;: &quot;21 Best CRM Enterprise Software Reviewed For 2026&quot;
+        },
+        {
+          &quot;url&quot;: &quot;https://www.g2.com/categories/crm/small-business?order=popular&amp;utm_source=openai&quot;,
+          &quot;domain&quot;: &quot;g2.com&quot;,
+          &quot;title&quot;: &quot;Best CRM Software for Small Business in 2026 | G2&quot;
+        }
+      ],
+      &quot;answer&quot;: &quot;Selecting the right Customer Relationship Management (CRM) system is crucial for small businesses aiming to streamline operations, enhance customer interactions, and drive growth. Here are some top CRM platforms tailored for small businesses:\n\n\n[21 Best CRM Enterprise Software Reviewed For 2026](htt ...&quot;,
+      &quot;latencyMs&quot;: 4222
+    }
+  ],
+  &quot;problems&quot;: [],
+  &quot;notes&quot;: [],
+  &quot;tookMs&quot;: 106544
+}</code></pre>
+<h2>Fields</h2>
+<table><tr><th>Field</th><th>Meaning</th></tr><tr><td><code>brandCited</code></td><td>true when a page of your site is among the sources or the brand is named in the answer</td></tr><tr><td><code>brandInSources</code></td><td>A page of your site is among the cited sources</td></tr><tr><td><code>brandNamedInAnswer</code></td><td>The brand name (taken from the domain, e.g. &quot;hubspot&quot;) appears in the answer text</td></tr><tr><td><code>brandMentionRank</code></td><td>Where your brand comes among the tracked domains (yours and the competitors) by first appearance in the answer: 1 means before all competitors; null when absent</td></tr><tr><td><code>brandUrls</code></td><td>Your pages among the sources</td></tr><tr><td><code>citations</code></td><td>The sources in the engine's order: url, domain, title</td></tr><tr><td><code>visibilityScore</code></td><td>0 to 100 for your brand over the engines that answered; null when no engine answered</td></tr></table>
+<p>A field with no value comes back as <code>null</code> or is left out, so read fields with a default.</p>
+<h2>Quick start</h2>
+<p>Subscribe to the free Basic plan on the listing's Pricing tab, copy your <code>x-rapidapi-key</code> from the code snippet, then:</p>
+<pre><code>curl --get "https://ai-visibility-api-chatgpt-perplexity-claude-gemini.p.rapidapi.com/ai-visibility/check" \
+  --data-urlencode "brand=hubspot.com" \
+  --data-urlencode "query=best CRM for small business" \
+  --data-urlencode "competitors=salesforce.com" \
+  --data-urlencode "engines=chatgpt,perplexity" \
+  -H "x-rapidapi-key: YOUR_KEY" \
+  -H "x-rapidapi-host: ai-visibility-api-chatgpt-perplexity-claude-gemini.p.rapidapi.com"</code></pre>
+<pre><code>import requests
+
+r = requests.get(
+    "https://ai-visibility-api-chatgpt-perplexity-claude-gemini.p.rapidapi.com/ai-visibility/check",
+    params={"brand": "hubspot.com", "query": "best CRM for small business", "competitors": "salesforce.com", "engines": "chatgpt,perplexity"},
+    headers={"x-rapidapi-key": "YOUR_KEY", "x-rapidapi-host": "ai-visibility-api-chatgpt-perplexity-claude-gemini.p.rapidapi.com"},
+    timeout=180,
+)
+data = r.json()
+print(data["visibilityScore"], data["scoreByEngine"])
+for res in data["results"]:
+    print(res["engine"], res["brandCited"], res["brandMentionRank"])</code></pre>
+<h2>Questions</h2>
+<dl><dt>Does the free plan include ChatGPT?</dt><dd>Yes, while the free ChatGPT capacity of the month lasts. When it is used up, the call returns the other engines you asked and lists ChatGPT in problems with status PLAN_LIMIT. If no other engine you asked can answer, you get status 429. ChatGPT is included on the Pro and Ultra plans.</dd><dt>What counts as a brand mention?</dt><dd>brandCited is true when a page of your site is among the sources or the brand is named in the answer. The brand name is taken from the domain, so hubspot.com is matched as &quot;hubspot&quot;.</dd><dt>How long does a check take?</dt><dd>Set a client timeout of 180 seconds. An answer usually takes between half a minute and two minutes when all engines are asked at once; asking fewer engines is faster.</dd></dl>
+<h2>Plans</h2>
+<table><tr><th>Plan</th><th>Price per month</th><th>Calls per month</th><th>Extra calls</th></tr><tr><td>Basic</td><td>free</td><td>10</td><td>not possible (hard limit)</td></tr><tr><td>Pro</td><td>US$9.99</td><td>75</td><td>US$0.15 each</td></tr><tr><td>Ultra</td><td>US$29.99</td><td>250</td><td>US$0.12 each</td></tr></table><p>One call is one question on up to five engines. Plans as listed on 8 December 2026.</p>
+<p><a class="cta" href="https://rapidapi.com/highbrowfame/api/ai-visibility-api-chatgpt-perplexity-claude-gemini">Get your free key</a></p>
+<h2>More guides</h2>
+<ul><li><a href="perplexity-citation-tracker-api.html">Perplexity citation tracker API</a></li><li><a href="google-ai-overviews-tracker-api.html">Google AI Overviews tracker API</a></li><li><a href="claude-gemini-brand-visibility-api.html">Claude and Gemini brand visibility API</a></li><li><a href="ai-share-of-voice-api.html">AI share of voice API</a></li></ul>
+<h2>Prefer pay per result?</h2>
+<p>Prefer pay per result? <a href="https://apify.com/highbrow_fame/ai-search-visibility-tracker">Run it on Apify</a>: the same checks as a ready-made tool on the Apify Store, pay per result.</p>
+<footer>Independent API, not affiliated with or endorsed by ChatGPT, Perplexity, Claude, Gemini, Google or any other AI company, or by any brand named on this site. The Pricing tab of the listing always shows the current plans.</footer>
+</body>
+</html>
