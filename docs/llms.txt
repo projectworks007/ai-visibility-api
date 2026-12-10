@@ -1,0 +1,41 @@
+# AI Visibility API
+
+> Checks whether ChatGPT, Perplexity, Claude, Gemini and Google AI Overviews cite a brand for a given question; returns per-engine citation results, rank against up to 5 competitors, cited sources and a 0 to 100 visibility score as JSON. Sold on RapidAPI with a free Basic plan (10 calls a month); also available pay per result on Apify.
+
+## Endpoints (GET, headers x-rapidapi-key and x-rapidapi-host: ai-visibility-api-chatgpt-perplexity-claude-gemini.p.rapidapi.com)
+
+- https://ai-visibility-api-chatgpt-perplexity-claude-gemini.p.rapidapi.com/ai-visibility/check : asks the engines one question about one brand
+- https://ai-visibility-api-chatgpt-perplexity-claude-gemini.p.rapidapi.com/ai-visibility/engines : lists the engines as JSON
+- Listing: https://rapidapi.com/highbrowfame/api/ai-visibility-api-chatgpt-perplexity-claude-gemini
+
+## Parameters of /ai-visibility/check
+
+- brand (required): your website domain, e.g. hubspot.com
+- query (required): the question as people ask an AI assistant, 3 to 300 characters
+- competitors: up to 5 competitor domains, comma separated
+- engines: chatgpt, perplexity, claude, gemini, google-ai-overviews (default all five; google-ai-overviews only with language en)
+- language: en, de, fr, es, it, pt, nl, hu, pl, cs, sk, ro, bg, hr, tr, ja, ko, zh, ru, uk, sv, no, da, fi (default en)
+- country: 2-letter country code for Google AI Overviews (default us)
+- answer: true (default) includes each engine's answer text; false gives a smaller response
+
+Set a client timeout of 180 seconds.
+
+## Plans (as listed on 8 December 2026)
+
+- Basic: free, 10 calls per month, extra calls: not possible (hard limit)
+- Pro: US$9.99, 75 calls per month, extra calls: US$0.15 each
+- Ultra: US$29.99, 250 calls per month, extra calls: US$0.12 each
+
+## Other
+
+- Pay per result on Apify: https://apify.com/highbrow_fame/ai-search-visibility-tracker
+- Examples on GitHub: https://github.com/projectworks007/ai-visibility-api
+
+## Pages
+
+- [Home](https://projectworks007.github.io/ai-visibility-api/)
+- [ChatGPT brand mention API](https://projectworks007.github.io/ai-visibility-api/chatgpt-brand-mention-api.html)
+- [Perplexity citation tracker API](https://projectworks007.github.io/ai-visibility-api/perplexity-citation-tracker-api.html)
+- [Google AI Overviews tracker API](https://projectworks007.github.io/ai-visibility-api/google-ai-overviews-tracker-api.html)
+- [Claude and Gemini brand visibility API](https://projectworks007.github.io/ai-visibility-api/claude-gemini-brand-visibility-api.html)
+- [AI share of voice API](https://projectworks007.github.io/ai-visibility-api/ai-share-of-voice-api.html)
