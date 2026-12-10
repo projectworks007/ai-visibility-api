@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Visibility API: is your brand cited by ChatGPT, Perplexity, Claude, Gemini and Google AI Overviews?</title>
+<meta name="description" content="AI Visibility API: check whether ChatGPT, Perplexity, Claude, Gemini and Google AI Overviews cite your brand. Score 0-100, competitor leaderboard and cited sources as JSON. Free Basic plan.">
+<link rel="canonical" href="https://projectworks007.github.io/ai-visibility-api/">
+<style>body{font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:860px;margin:0 auto;padding:24px 18px;color:#1d2330}a{color:#0b5bd3}h1{font-size:1.9em;line-height:1.2;margin:.2em 0 .4em}h2{margin-top:1.8em}pre{background:#f3f5f8;border:1px solid #dde2ea;border-radius:6px;padding:12px;overflow-x:auto;font-size:.88em}code{font-family:ui-monospace,Consolas,monospace}table{border-collapse:collapse;width:100%;margin:.6em 0}th,td{border:1px solid #dde2ea;padding:6px 9px;text-align:left;vertical-align:top}th{background:#f3f5f8}.cta{display:inline-block;background:#0b5bd3;color:#fff;padding:10px 16px;border-radius:6px;text-decoration:none;font-weight:600;margin:6px 0}.lead{font-size:1.1em}nav{font-size:.92em;margin-bottom:12px}footer{margin-top:3em;font-size:.85em;color:#5a6475;border-top:1px solid #dde2ea;padding-top:12px}dt{font-weight:600;margin-top:.8em}dd{margin-left:0}</style>
+</head>
+<body>
+<nav><a href="./">AI Visibility API</a> · <a href="./#pages">All guides</a></nav>
+<h1>AI Visibility API</h1>
+<p class="lead">Check whether ChatGPT, Perplexity, Claude, Gemini and Google AI Overviews cite your brand, as clean JSON, with one key. Ask one question, the way people ask an AI assistant, and see for each engine whether your website is among its sources or your brand is named in the answer, where you rank against your competitors, which sources were cited and a 0 to 100 visibility score.</p>
+<p><a class="cta" href="https://rapidapi.com/highbrowfame/api/ai-visibility-api-chatgpt-perplexity-claude-gemini">Start free: 10 calls a month</a></p>
+<h2>How it works</h2>
+<ol><li>Subscribe to the free Basic plan on the listing's Pricing tab.</li><li>Copy your <code>x-rapidapi-key</code> from the code snippet.</li><li>Call <code>GET /ai-visibility/check</code> with <code>brand</code> and <code>query</code>.</li></ol>
+<pre><code>curl --get "https://ai-visibility-api-chatgpt-perplexity-claude-gemini.p.rapidapi.com/ai-visibility/check" \
+  --data-urlencode "brand=hubspot.com" \
+  --data-urlencode "query=best CRM for small business" \
+  --data-urlencode "competitors=salesforce.com" \
+  --data-urlencode "engines=chatgpt,perplexity" \
+  -H "x-rapidapi-key: YOUR_KEY" \
+  -H "x-rapidapi-host: ai-visibility-api-chatgpt-perplexity-claude-gemini.p.rapidapi.com"</code></pre>
+<pre><code>import requests
+
+r = requests.get(
+    "https://ai-visibility-api-chatgpt-perplexity-claude-gemini.p.rapidapi.com/ai-visibility/check",
+    params={"brand": "hubspot.com", "query": "best CRM for small business", "competitors": "salesforce.com", "engines": "chatgpt,perplexity"},
+    headers={"x-rapidapi-key": "YOUR_KEY", "x-rapidapi-host": "ai-visibility-api-chatgpt-perplexity-claude-gemini.p.rapidapi.com"},
+    timeout=180,
+)
+data = r.json()
+print(data["visibilityScore"], data["scoreByEngine"])
+for res in data["results"]:
+    print(res["engine"], res["brandCited"], res["brandMentionRank"])</code></pre>
+<p><code>GET /ai-visibility/engines</code> returns the list of engines as JSON.</p>
+<h2 id="pages">Guides</h2>
+<ul><li><a href="chatgpt-brand-mention-api.html">ChatGPT brand mention API</a></li><li><a href="perplexity-citation-tracker-api.html">Perplexity citation tracker API</a></li><li><a href="google-ai-overviews-tracker-api.html">Google AI Overviews tracker API</a></li><li><a href="claude-gemini-brand-visibility-api.html">Claude and Gemini brand visibility API</a></li><li><a href="ai-share-of-voice-api.html">AI share of voice API</a></li></ul>
+<h2>What people build with it</h2>
+<ul><li>AI visibility dashboards for agencies that report ChatGPT, Perplexity, Claude and Gemini results to clients</li><li>Weekly alerts when a brand drops out of the answers to its key questions</li><li>Competitor benchmark reports that rank a brand against five rivals on the same question</li><li>Content and PR tools that find which sources the engines cite for a topic</li></ul>
+<h2>Plans</h2>
+<table><tr><th>Plan</th><th>Price per month</th><th>Calls per month</th><th>Extra calls</th></tr><tr><td>Basic</td><td>free</td><td>10</td><td>not possible (hard limit)</td></tr><tr><td>Pro</td><td>US$9.99</td><td>75</td><td>US$0.15 each</td></tr><tr><td>Ultra</td><td>US$29.99</td><td>250</td><td>US$0.12 each</td></tr></table><p>One call is one question on up to five engines. Plans as listed on 8 December 2026.</p>
+<h2>Code examples</h2>
+<p>Python, Node.js and curl examples (a one-off brand check, a competitor leaderboard and a tracker that logs to CSV): <a href="https://github.com/projectworks007/ai-visibility-api">github.com/projectworks007/ai-visibility-api</a>.</p>
+<p><a class="cta" href="https://rapidapi.com/highbrowfame/api/ai-visibility-api-chatgpt-perplexity-claude-gemini">Get your free key</a></p>
+<h2>Prefer pay per result?</h2>
+<p>Prefer pay per result? <a href="https://apify.com/highbrow_fame/ai-search-visibility-tracker">Run it on Apify</a>: the same checks as a ready-made tool on the Apify Store, pay per result.</p>
+<footer>Independent API, not affiliated with or endorsed by ChatGPT, Perplexity, Claude, Gemini, Google or any other AI company, or by any brand named on this site. The Pricing tab of the listing always shows the current plans.</footer>
+</body>
+</html>
