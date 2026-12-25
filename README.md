@@ -109,13 +109,16 @@ A real answer, shortened: [`sample-response.json`](sample-response.json).
 
 ## Plans
 
-| Plan | Price | Checks per month |
-| --- | --- | --- |
-| Basic | free | 10 |
-| Pro | $9.99 | 75 |
-| Ultra | $29.99 | 250 |
+Pay only for delivered answers: an engine that does not answer, or a Google search without an AI Overview, uses none.
 
-One check = one question to all five engines. Figures as shown on the [pricing page](https://rapidapi.com/highbrowfame/api/ai-visibility-api-chatgpt-perplexity-claude-gemini/pricing) on 16 November 2026; the pricing page always has the current ones.
+| Plan | Price per month | Answers | Checks, at most | Fits |
+| --- | --- | --- | --- | --- |
+| Basic | free | 50 | 10 | 10 prompts once, all 5 engines |
+| Pro | $9.99 | 375 | 150 | 15 prompts weekly, all 5 engines |
+| Ultra | $29.99 | 1,250 | 500 | 50 prompts weekly, all 5 engines |
+| Mega | $79 | 5,200 | 1,600 | 50 prompts daily, 3 engines |
+
+One check = one question to up to five engines, so up to five answers. Daily tracking on Mega runs on Gemini, Google AI Overviews and Claude; paid plans include up to 300 ChatGPT and 500 Perplexity answers a month, enough for a weekly check of 50 prompts. Figures as shown on the [pricing page](https://rapidapi.com/highbrowfame/api/ai-visibility-api-chatgpt-perplexity-claude-gemini/pricing) on 25 December 2026; the pricing page always has the current ones.
 
 ## Prefer a no-code tracker?
 
@@ -129,7 +132,7 @@ The same checks run as a ready-made tool on Apify: paste your brand, your compet
 
 **Do the engines search the web?** Yes. ChatGPT, Perplexity, Claude and Gemini answer with web search switched on, as they do for real users, and Google AI Overviews is read from Google's results (English only; many searches have none).
 
-**Does the free plan include every engine?** Yes, with one limit: ChatGPT is included while the month's free ChatGPT allowance lasts. After that a free check returns the other four engines and tells you so. Paid plans do not draw on that allowance.
+**Does the free plan include every engine?** Yes, with one limit: ChatGPT is included while the month's free ChatGPT allowance lasts. After that a free check returns the other four engines and tells you so. Paid plans have their own: up to 300 ChatGPT answers a month.
 
 **Why does the score change between runs?** AI answers are not fixed: the same question can name different brands an hour later. That is why tracking over time tells you more than a single check.
 
@@ -137,7 +140,7 @@ The same checks run as a ready-made tool on Apify: paste your brand, your compet
 
 ## Start now
 
-**[Subscribe to the free plan on RapidAPI](https://rapidapi.com/highbrowfame/api/ai-visibility-api-chatgpt-perplexity-claude-gemini)**, copy your key, and run `examples/check.py` with your own domain and the question your buyers ask. Ten checks a month cost nothing; the Pro plan tracks two questions every day for $9.99.
+**[Subscribe to the free plan on RapidAPI](https://rapidapi.com/highbrowfame/api/ai-visibility-api-chatgpt-perplexity-claude-gemini)**, copy your key, and run `examples/check.py` with your own domain and the question your buyers ask. Ten checks a month cost nothing; the Ultra plan tracks 50 prompts every week on all five engines for $29.99.
 
 ---
 
