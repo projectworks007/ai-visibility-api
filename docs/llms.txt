@@ -1,6 +1,6 @@
 # AI Visibility API
 
-> Checks whether ChatGPT, Perplexity, Claude, Gemini and Google AI Overviews cite a brand for a given question; returns per-engine citation results, rank against up to 5 competitors, cited sources and a 0 to 100 visibility score as JSON. Sold on RapidAPI with a free Basic plan (10 calls a month); also available pay per result on Apify.
+> Checks whether ChatGPT, Perplexity, Claude, Gemini and Google AI Overviews cite a brand for a given question; returns per-engine citation results, rank against up to 5 competitors, cited sources and a 0 to 100 visibility score as JSON. Sold on RapidAPI with a free Basic plan (10 calls, up to 50 answers a month); paid plans count delivered answers only; also available pay per result on Apify.
 
 ## Endpoints (GET, headers x-rapidapi-key and x-rapidapi-host: ai-visibility-api-chatgpt-perplexity-claude-gemini.p.rapidapi.com)
 
@@ -20,11 +20,12 @@
 
 Set a client timeout of 180 seconds.
 
-## Plans (as listed on 8 December 2026)
+## Plans (as listed on 25 December 2026)
 
-- Basic: free, 10 calls per month, extra calls: not possible (hard limit)
-- Pro: US$9.99, 75 calls per month, extra calls: US$0.15 each
-- Ultra: US$29.99, 250 calls per month, extra calls: US$0.12 each
+- Basic: free, 50 answers per month in at most 10 calls, extra answers: not possible; fits 10 prompts once, 5 engines
+- Pro: US$9.99, 375 answers per month in at most 150 calls, extra answers: US$0.03 each; fits 15 prompts weekly, 5 engines
+- Ultra: US$29.99, 1,250 answers per month in at most 500 calls, extra answers: US$0.025 each; fits 50 prompts weekly, 5 engines
+- Mega: US$79, 5,200 answers per month in at most 1,600 calls, extra answers: US$0.02 each; fits 50 prompts daily, 3 engines
 
 ## Other
 
